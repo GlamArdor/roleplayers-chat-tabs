@@ -1,0 +1,53 @@
+{
+	"key.categories.roleplayerschattabs": "Roleplayer's Chat Tabs",
+	"key.category.roleplayerschattabs.main": "Roleplayer's Chat Tabs",
+	"key.roleplayerschattabs.next_tab": "Next chat tab",
+	"key.roleplayerschattabs.settings": "Roleplayer's Chat Tabs settings",
+
+	"roleplayerschattabs.tab.all": "All",
+	"roleplayerschattabs.tab.ic": "IC",
+	"roleplayerschattabs.tab.ooc": "OOC",
+	"roleplayerschattabs.toggle": "((",
+	"roleplayerschattabs.toggle.on": "OOC mode is on: everything you type in the general chat goes out with (( in front. Click to turn it off",
+	"roleplayerschattabs.toggle.off": "Talk out of character in the general chat: messages will start with ((",
+	"roleplayerschattabs.hint": "out-of-character message",
+	"roleplayerschattabs.switched": "Chat: %s",
+
+	"roleplayerschattabs.config.title": "Roleplayer's Chat Tabs",
+	"roleplayerschattabs.config.search": "Search settings",
+	"roleplayerschattabs.config.reset": "Reset everything",
+	"roleplayerschattabs.config.reset.tooltip": "Put every setting back to its default",
+	"roleplayerschattabs.config.no_cloth": "Install Cloth Config for a screen with a reset button on every setting",
+	"roleplayerschattabs.config.bad_pattern": "Error in the expression: %s",
+
+	"roleplayerschattabs.category.general": "General",
+	"roleplayerschattabs.category.lamps": "Lamps",
+	"roleplayerschattabs.category.rules": "What goes where",
+
+	"roleplayerschattabs.unit.lines": "%s lines",
+
+	"roleplayerschattabs.option.enabled": "Tabs on",
+	"roleplayerschattabs.option.enabled.tooltip": "Off, the chat is the game's own: one list, no tabs, nothing added to what you type",
+	"roleplayerschattabs.option.ooc_prefix": "OOC mark",
+	"roleplayerschattabs.option.ooc_prefix.tooltip": "What is put in front of messages sent from the OOC tab, and from the general chat with the (( button on. The server adds the closing brackets itself",
+	"roleplayerschattabs.option.private_to_ooc": "Private messages to OOC",
+	"roleplayerschattabs.option.private_to_ooc.tooltip": "/tell and other private messages go to the OOC tab: they are not part of the story. Off, they are only in the general chat",
+	"roleplayerschattabs.option.remember_tab": "Remember the tab",
+	"roleplayerschattabs.option.remember_tab.tooltip": "The chat opens on the tab it was left on, after a restart too",
+	"roleplayerschattabs.option.history_limit": "IC and OOC history",
+	"roleplayerschattabs.option.history_limit.tooltip": "How many lines each of the IC and OOC tabs keeps. Separate from the game's own hundred, so a burst of command output does not push the scene out",
+
+	"roleplayerschattabs.option.lamp_for_other": "General chat lamp",
+	"roleplayerschattabs.option.lamp_for_other.tooltip": "Lights on the All tab when something arrives that is neither IC nor OOC: command output, plugin notices, joins and leaves. Off, only the IC and OOC lamps light",
+	"roleplayerschattabs.option.lamp_pulse": "Lamps pulse",
+	"roleplayerschattabs.option.lamp_pulse.tooltip": "A lit lamp slowly brightens and dims instead of just glowing",
+	"roleplayerschattabs.option.hud_lamps": "Lamps with the chat closed",
+	"roleplayerschattabs.option.hud_lamps.tooltip": "With the chat closed, the lit lamps show under it, left of the hotbar – until you open the tab they belong to",
+
+	"roleplayerschattabs.option.private_pattern": "Private messages",
+	"roleplayerschattabs.option.private_pattern.tooltip": "A Java regular expression. Checked first. By default it catches the server's Russian whisper lines and the game's own, but not a character's whisper with its number in square brackets",
+	"roleplayerschattabs.option.ooc_pattern": "OOC",
+	"roleplayerschattabs.option.ooc_pattern.tooltip": "A Java regular expression. Checked second. By default: \"[3] Name: ((...\" and plain chat like \"<Nick> text\"",
+	"roleplayerschattabs.option.ic_pattern": "IC",
+	"roleplayerschattabs.option.ic_pattern.tooltip": "A Java regular expression. Checked last. By default: anything starting with a character number \"[3] \", and scene descriptions ending in \"(([3] Name))\". Whatever matches no rule is only in the general chat"
+}
