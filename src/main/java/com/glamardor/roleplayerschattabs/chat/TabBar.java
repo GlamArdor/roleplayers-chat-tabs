@@ -62,7 +62,25 @@ public final class TabBar {
 	private final Map<ChatTab, ButtonWidget> tabs = new EnumMap<>(ChatTab.class);
 	private final ButtonWidget toggle;
 	private final int y;
+	/** How far the open chat has to go up so that the row does not cover its lowest line. */
+	private final int lift;
 	private int appliedLimit = -1;
+
+	private static final int CHAT_BOTTOM = 40;
+
+	/**
+	 * How many pixels to raise the chat by right now: only while it is open, only while the tabs are
+	 * on, and only when the row had to move up over it. Kept while a command is typed even though
+	 * the row is hidden then, so the chat does not jump the moment a slash goes in.
+	 */
+	public static int chatLift() {
+		Screen current = MinecraftClient.getInstance().currentScreen;
+		if (!(current instanceof ChatScreen) || !ChatTabs.enabled()) {
+			return 0;
+		}
+		TabBar bar = BARS.get(current);
+		return bar == null ? 0 : bar.lift;
+	}
 
 	private TabBar(ChatScreen screen, int width, int height) {
 		this.screen = screen;
@@ -81,6 +99,8 @@ public final class TabBar {
 		int[] place = place(others, rowWidth, width, height);
 		int x = place[0];
 		this.y = place[1];
+		// The game keeps the lowest chat line 40 pixels off the bottom; the row needs it 2 above itself.
+		this.lift = Math.max(0, (height - CHAT_BOTTOM) - (y - 2));
 
 		for (ChatTab tab : ChatTab.values()) {
 			int tabWidth = widths.get(tab);
