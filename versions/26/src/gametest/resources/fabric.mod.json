@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "roleplayerschattabs-test",
+	"version": "1.0.0",
+	"name": "Roleplayer's Chat Tabs tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.glamardor.roleplayerschattabs.test.ChatTabsGameTest"
+		]
+	},
+	"depends": {
+		"roleplayerschattabs": "*"
+	}
+}
