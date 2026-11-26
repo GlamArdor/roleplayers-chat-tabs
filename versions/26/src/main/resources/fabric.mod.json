@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "roleplayerschattabs",
+	"version": "${version}",
+	"name": "Roleplayer's Chat Tabs",
+	"description": "Splits a roleplay server's chat into three tabs: everything, in character and out of character. A lamp on a tab lights up when something arrives there, and the out-of-character tab puts the (( in front of what you say by itself. Client side only.",
+	"authors": [
+		"Glam_Ardor"
+	],
+	"contact": {
+		"homepage": "https://codeberg.org/Glam_Ardor/roleplayers-chat-tabs",
+		"sources": "https://codeberg.org/Glam_Ardor/roleplayers-chat-tabs",
+		"issues": "https://codeberg.org/Glam_Ardor/roleplayers-chat-tabs/issues"
+	},
+	"license": "LGPL-3.0-or-later",
+	"icon": "assets/roleplayerschattabs/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.glamardor.roleplayerschattabs.RoleplayersChatTabsClient"
+		],
+		"modmenu": [
+			"com.glamardor.roleplayerschattabs.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "roleplayerschattabs.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"fabric-api": "*",
+		"minecraft": "${minecraft_range}",
+		"java": ">=25"
+	},
+	"suggests": {
+		"cloth-config": "*",
+		"modmenu": "*"
+	}
+}
