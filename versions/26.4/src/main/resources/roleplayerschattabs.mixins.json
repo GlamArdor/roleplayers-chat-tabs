@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.glamardor.roleplayerschattabs.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatHudMixin",
+		"ChatHudLiftMixin",
+		"ChatScreenAccessor",
+		"ChatScreenMixin",
+		"InGameHudMixin",
+		"ScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
