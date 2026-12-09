@@ -1,0 +1,53 @@
+{
+	"key.categories.roleplayerschattabs": "Roleplayer's Chat Tabs",
+	"key.category.roleplayerschattabs.main": "Roleplayer's Chat Tabs",
+	"key.roleplayerschattabs.next_tab": "Следующая вкладка чата",
+	"key.roleplayerschattabs.settings": "Настройки Roleplayer's Chat Tabs",
+
+	"roleplayerschattabs.tab.all": "Общий",
+	"roleplayerschattabs.tab.ic": "РП",
+	"roleplayerschattabs.tab.ooc": "НРП",
+	"roleplayerschattabs.toggle": "((",
+	"roleplayerschattabs.toggle.on": "НРП-режим включён: всё, что пишешь в общем чате, уходит с (( в начале. Нажми, чтобы выключить",
+	"roleplayerschattabs.toggle.off": "Писать в общем чате как НРП: сообщения будут начинаться с ((",
+	"roleplayerschattabs.hint": "НРП-сообщение",
+	"roleplayerschattabs.switched": "Чат: %s",
+
+	"roleplayerschattabs.config.title": "Roleplayer's Chat Tabs",
+	"roleplayerschattabs.config.search": "Поиск по настройкам",
+	"roleplayerschattabs.config.reset": "Сбросить всё",
+	"roleplayerschattabs.config.reset.tooltip": "Вернуть все настройки к значениям по умолчанию",
+	"roleplayerschattabs.config.no_cloth": "Поставь Cloth Config, чтобы получить экран с кнопками сброса у каждой настройки",
+	"roleplayerschattabs.config.bad_pattern": "Ошибка в выражении: %s",
+
+	"roleplayerschattabs.category.general": "Основное",
+	"roleplayerschattabs.category.lamps": "Лампочки",
+	"roleplayerschattabs.category.rules": "Что куда попадает",
+
+	"roleplayerschattabs.unit.lines": "%s строк",
+
+	"roleplayerschattabs.option.enabled": "Вкладки включены",
+	"roleplayerschattabs.option.enabled.tooltip": "Выключено – обычный чат игры: один список, без вкладок, ничего не дописывается",
+	"roleplayerschattabs.option.ooc_prefix": "Метка НРП",
+	"roleplayerschattabs.option.ooc_prefix.tooltip": "Что ставится в начало сообщений из вкладки НРП и из общего чата с включённой кнопкой ((. Закрывающие скобки сервер добавляет сам",
+	"roleplayerschattabs.option.private_to_ooc": "Личные сообщения в НРП",
+	"roleplayerschattabs.option.private_to_ooc.tooltip": "/tell и прочие личные сообщения попадают во вкладку НРП: это не ролевая информация. Выключено – только в общий чат",
+	"roleplayerschattabs.option.remember_tab": "Помнить вкладку",
+	"roleplayerschattabs.option.remember_tab.tooltip": "Чат открывается на той вкладке, где его закрыли, и после перезапуска игры тоже",
+	"roleplayerschattabs.option.history_limit": "История вкладок РП и НРП",
+	"roleplayerschattabs.option.history_limit.tooltip": "Сколько строк помнит каждая из вкладок РП и НРП. Отдельно от сотни строк самой игры, чтобы поток ответов команд не выталкивал сцену",
+
+	"roleplayerschattabs.option.lamp_for_other": "Лампочка общего чата",
+	"roleplayerschattabs.option.lamp_for_other.tooltip": "Загорается на вкладке «Общий», когда приходит то, чего нет ни в РП, ни в НРП: ответы команд, сообщения плагинов, входы и выходы. Выключено – горят только лампочки РП и НРП",
+	"roleplayerschattabs.option.lamp_pulse": "Лампочка мерцает",
+	"roleplayerschattabs.option.lamp_pulse.tooltip": "Горящая лампочка плавно разгорается и гаснет, а не просто светится",
+	"roleplayerschattabs.option.hud_lamps": "Лампочки при закрытом чате",
+	"roleplayerschattabs.option.hud_lamps.tooltip": "Когда чат закрыт, горящие лампочки видны под ним, слева над хотбаром – пока их не погасишь, открыв вкладку",
+
+	"roleplayerschattabs.option.private_pattern": "Личные сообщения",
+	"roleplayerschattabs.option.private_pattern.tooltip": "Регулярное выражение Java. Проверяется первым. По умолчанию ловит «Кто шепчет вам:» и «Вы прошептали Кому:», но не шёпот персонажа с номером в квадратных скобках",
+	"roleplayerschattabs.option.ooc_pattern": "НРП",
+	"roleplayerschattabs.option.ooc_pattern.tooltip": "Регулярное выражение Java. Проверяется вторым. По умолчанию – «[3] Имя: ((…» и обычный чат вида «<Ник> текст»",
+	"roleplayerschattabs.option.ic_pattern": "РП",
+	"roleplayerschattabs.option.ic_pattern.tooltip": "Регулярное выражение Java. Проверяется последним. По умолчанию – всё, что начинается с номера персонажа «[3] », и описания окружения, которые кончаются на «(([3] Имя))». Всё, что не подошло ни под одно правило, видно только в общем чате"
+}

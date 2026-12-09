@@ -1,0 +1,75 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+26.4"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		url = "https://api.modrinth.com/maven"
+		content { includeGroup "maven.modrinth" }
+	}
+}
+
+// src/gametest: a client game test that builds a world, fills the chat, clicks the tabs and takes
+// screenshots (./gradlew runClientGameTest). Not part of the mod jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "roleplayerschattabs-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Only ever touched from inside a try in the screen factory, so the jar runs
+	// perfectly well without it.
+	compileOnly "maven.modrinth:cloth-config:${project.cloth_version}"
+	compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	// no 26.4 build of it yet; the 26.3 jar breaks the game, so tests run without it (the fallback screen)
+	// gametestRuntimeOnly "maven.modrinth:cloth-config:${project.cloth_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_range", project.minecraft_range
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version, "minecraft_range": project.minecraft_range
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+// ./gradlew runClientGameTest -Pcontik: the same test in build/run/contik, with the mods of the
+// ContikRP 26.3 profile copied by hand into build/contik-mods (the run folder itself is wiped by every test run) – to see the tabs next to everything else touching the chat.
+if (project.hasProperty('contik')) {
+	afterEvaluate {
+		loom.runs.named('clientGameTest') {
+			runDir = 'build/run/contik'
+			// The game test run does not read a mods folder; the loader is pointed at them instead.
+			vmArg "-Dfabric.addMods=${file('build/contik-mods').absolutePath}"
+		}
+	}
+}
